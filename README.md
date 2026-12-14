@@ -72,3 +72,15 @@ Trained on 2022-2024 monthly counts, tested on 2025 (top 5 agencies: NYPD, HPD, 
 
 - The seasonal naive baseline had the lowest average error, so with 36 months of training data a simple seasonal model was the most reliable.
 - SARIMA beat the baseline for NYPD and DSNY but not for HPD, DOT and DEP.
+
+## Agency Clustering (KMeans)
+
+Features: 311 requests per employee (log), overtime % of regular pay, top 5% overtime share. Standardised, k chosen by silhouette score (k = 3, score 0.608). Only 10 agencies matched, so the clusters are illustrative.
+
+| Cluster | Agencies | Requests per employee | Overtime % | Top 5% share | Description |
+| --- | --- | --- | --- | --- | --- |
+| 0 | DOT, DEP, DSNY, NYPD, DHS | 25.6 | 19.6 | 22.8 | Structural overtime (shift-based services) |
+| 1 | DOHMH, DPR | 11.0 | 5.3 | 44.9 | Low demand, occasional overtime |
+| 2 | HPD, TLC, DOB | 113.5 | 3.2 | 40.8 | High demand, low overtime |
+
+![Agency clusters](docs/agency_clusters.png)
