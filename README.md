@@ -40,3 +40,19 @@ Bathriprasanth K | Guide: Jaya Kumar
 - Housing Preservation has the highest request load per employee (234 in 2024) but only 1.8% overtime.
 - Spearman correlation between workload and overtime is -0.47 across 10 agencies. The sample is small, so this is indicative, not conclusive.
 - The top 5% of overtime earners receive 23.3% of all overtime pay.
+
+## Machine Learning: Overtime Prediction
+
+Overtime pay among employees who received overtime (157,308 rows, FY2024), target on log scale.
+
+| Model | R2 | RMSE (log) | MAE (USD) |
+| --- | --- | --- | --- |
+| Linear Regression (baseline) | 0.373 | 1.734 | 12,698 |
+| Random Forest | 0.532 | 1.499 | 10,477 |
+| XGBoost | 0.557 | 1.458 | 10,264 |
+
+![Feature importance](docs/feature_importance.png)
+
+- XGBoost performed best and explains about 56% of the variation in overtime pay.
+- Job title (67%) and agency (23%) dominate feature importance; salary and tenure contribute little.
+- 72% of employees have zero overtime, so a classification stage is planned.
