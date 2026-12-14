@@ -1,0 +1,4 @@
+model,RMSE_log,MAE_log,R2,MAE_dollars,seconds
+Linear Regression,1.734,1.283,0.373,12698,1
+Random Forest,1.499,1.049,0.532,10477,44
+XGBoost,1.458,1.018,0.557,10264,3
