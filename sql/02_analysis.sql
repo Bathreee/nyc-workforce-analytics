@@ -15,3 +15,17 @@ WITH ranked AS (
 SELECT COUNT(*) AS employees_with_ot,
        ROUND((100*SUM(total_ot_paid) FILTER (WHERE bucket = 1)/SUM(total_ot_paid))::numeric,1) AS top5pct_share_of_ot
 FROM ranked;
+
+-- 3. Overtime concentration by agency: share of overtime going to top 5% earners within each agency
+WITH r AS (
+    SELECT a.agency_311_code, f.total_ot_paid,
+           NTILE(20) OVER (PARTITION BY f.agency_key ORDER BY f.total_ot_paid DESC) AS bucket
+    FROM dw.fact_payroll f
+    JOIN dw.dim_agency a ON a.agency_key = f.agency_key
+    WHERE a.agency_311_code IS NOT NULL AND f.total_ot_paid > 0 AND NOT f.is_negative_pay
+)
+SELECT agency_311_code, COUNT(*) AS employees_with_ot,
+       ROUND((100*SUM(total_ot_paid) FILTER (WHERE bucket = 1)/SUM(total_ot_paid))::numeric,1) AS top5pct_share
+FROM r
+GROUP BY agency_311_code
+ORDER BY top5pct_share DESC;
