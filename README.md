@@ -29,3 +29,14 @@ Employee names are removed during loading. Raw data is not stored in this reposi
 
 ## Author
 Bathriprasanth K | Guide: Jaya Kumar
+
+## Early Findings (FY2024, 10 agencies)
+
+![Overtime as % of regular pay](docs/overtime_chart.png)
+
+![311 requests per employee](docs/workload_chart.png)
+
+- Overtime dependence is highest in Police (24.8%), Homeless Services (22.5%), Transportation (19.5%) and Sanitation (19.4%).
+- Housing Preservation has the highest request load per employee (234 in 2024) but only 1.8% overtime.
+- Spearman correlation between workload and overtime is -0.47 across 10 agencies. The sample is small, so this is indicative, not conclusive.
+- The top 5% of overtime earners receive 23.3% of all overtime pay.
