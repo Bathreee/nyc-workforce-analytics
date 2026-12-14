@@ -56,3 +56,19 @@ Overtime pay among employees who received overtime (157,308 rows, FY2024), targe
 - XGBoost performed best and explains about 56% of the variation in overtime pay.
 - Job title (67%) and agency (23%) dominate feature importance; salary and tenure contribute little.
 - 72% of employees have zero overtime, so a classification stage is planned.
+
+## Demand Forecasting (311 requests)
+
+Trained on 2022-2024 monthly counts, tested on 2025 (top 5 agencies: NYPD, HPD, DSNY, DOT, DEP).
+
+| Model | Average MAPE |
+| --- | --- |
+| Seasonal naive (baseline) | 9.8% |
+| Holt-Winters | 12.8% |
+| SARIMA | 13.6% |
+| SARIMA-light | 14.5% |
+
+![311 forecast](docs/forecast_311.png)
+
+- The seasonal naive baseline had the lowest average error, so with 36 months of training data a simple seasonal model was the most reliable.
+- SARIMA beat the baseline for NYPD and DSNY but not for HPD, DOT and DEP.

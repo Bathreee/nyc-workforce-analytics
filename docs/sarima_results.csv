@@ -1,0 +1,11 @@
+agency,model,MAE,MAPE_pct
+NYPD,Seasonal naive,14944,10.3
+NYPD,SARIMA,10906,7.6
+HPD,Seasonal naive,5324,7.5
+HPD,SARIMA,7726,15.5
+DSNY,Seasonal naive,2718,10.1
+DSNY,SARIMA,2198,8.3
+DOT,Seasonal naive,1184,6.5
+DOT,SARIMA,1316,7.6
+DEP,Seasonal naive,2482,14.7
+DEP,SARIMA,4137,28.8
