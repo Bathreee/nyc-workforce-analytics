@@ -1,0 +1,8 @@
+check,got,expected,status
+raw payroll row count,562898,562898,PASS
+raw 311 Jan 2024 row count,287253,287253,PASS
+agency mapping has 10 rows,10,10,PASS
+negative-pay rows flagged,3038,3038,PASS
+overtime outliers flagged,4689,4689,PASS
+duplicate-group rows flagged,49577,49577,PASS
+agencies matched to a 311 code,10,10,PASS
