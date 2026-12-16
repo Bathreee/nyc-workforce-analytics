@@ -6,7 +6,7 @@ import pandas as pd
 import great_expectations as gx
 
 pw = quote_plus(os.environ["PGPASSWORD"])
-conn = f"postgresql+psycopg2://postgres:{pw}@localhost:5432/nyc_workforce"
+conn = f"postgresql+psycopg2://postgres:{pw}@{os.environ.get('PGHOST', 'localhost')}:5432/nyc_workforce"
 
 context = gx.get_context(mode="ephemeral")
 source = context.data_sources.add_postgres(name="nyc_pg", connection_string=conn)
@@ -44,3 +44,4 @@ pd.DataFrame(rows, columns=["table", "expectation", "column", "status"]).to_csv(
 failed = sum(1 for r in rows if r[3] != "PASS")
 print(f"\n{len(rows) - failed}/{len(rows)} expectations passed")
 sys.exit(1 if failed else 0)
+

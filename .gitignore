@@ -237,3 +237,6 @@ venv_dbt/
 dbt_nyc/target/
 dbt_nyc/logs/
 dbt_nyc/.user.yml
+
+.env
+backup/

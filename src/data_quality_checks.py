@@ -1,11 +1,11 @@
-﻿import os
+import os
 import sys
 import pandas as pd
 from sqlalchemy import create_engine, text
 
 from urllib.parse import quote_plus
 pw = quote_plus(os.environ["PGPASSWORD"])
-engine = create_engine(f"postgresql+psycopg2://postgres:{pw}@localhost:5432/nyc_workforce")
+engine = create_engine(f"postgresql+psycopg2://postgres:{pw}@{os.environ.get('PGHOST', 'localhost')}:5432/nyc_workforce")
 
 def scalar(sql):
     with engine.connect() as c:
@@ -39,5 +39,6 @@ for name, sql, expected in checks:
 pd.DataFrame(rows, columns=["check", "got", "expected", "status"]).to_csv("docs/data_quality_report.csv", index=False)
 print(f"\n{len(checks) - failed}/{len(checks)} checks passed")
 sys.exit(1 if failed else 0)
+
 
 

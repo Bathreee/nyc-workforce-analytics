@@ -3,10 +3,11 @@ nyc_workforce:
   outputs:
     dev:
       type: postgres
-      host: localhost
+      host: "{{ env_var('PGHOST', 'localhost') }}"
       user: postgres
       password: "{{ env_var('PGPASSWORD') }}"
       port: 5432
       dbname: nyc_workforce
       schema: dbt
       threads: 1
+
