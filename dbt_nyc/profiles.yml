@@ -1,0 +1,12 @@
+nyc_workforce:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: postgres
+      password: "{{ env_var('PGPASSWORD') }}"
+      port: 5432
+      dbname: nyc_workforce
+      schema: dbt
+      threads: 1

@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: dw
+    schema: dw
+    tables:
+      - name: dim_agency
+      - name: fact_payroll
