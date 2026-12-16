@@ -1,0 +1,10 @@
+table,expectation,column,status
+raw.payroll_fy2024,ExpectTableRowCountToEqual,,PASS
+raw.agency_mapping,ExpectTableRowCountToEqual,,PASS
+dw.dim_agency,ExpectColumnValuesToNotBeNull,agency_key,PASS
+dw.dim_agency,ExpectColumnValuesToBeUnique,agency_key,PASS
+dw.dim_agency,ExpectColumnValuesToNotBeNull,agency_payroll_name,PASS
+dw.dim_agency,ExpectColumnValuesToBeUnique,agency_payroll_name,PASS
+dw.fact_payroll,ExpectColumnValuesToNotBeNull,is_negative_pay,PASS
+dw.fact_payroll,ExpectColumnValuesToNotBeNull,is_ot_outlier,PASS
+dw.fact_payroll,ExpectColumnValuesToNotBeNull,is_possible_duplicate,PASS
