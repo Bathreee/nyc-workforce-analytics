@@ -1,0 +1,34 @@
+{
+  "name": "NYC Neon Night",
+  "dataColors": ["#00E5FF", "#FF3D9A", "#FFB020", "#9B6BFF", "#19E39A", "#4F8CFF", "#FF6B5E", "#C6F432"],
+  "background": "#070B1F",
+  "foreground": "#E6EEFF",
+  "tableAccent": "#00E5FF",
+  "good": "#19E39A",
+  "neutral": "#FFB020",
+  "bad": "#FF3D9A",
+  "maximum": "#00E5FF",
+  "center": "#9B6BFF",
+  "minimum": "#1B2A6B",
+  "textClasses": {
+    "callout": {"fontSize": 34, "fontFace": "Segoe UI Semibold", "color": "#FFFFFF"},
+    "title": {"fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#E6EEFF"},
+    "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#E6EEFF"},
+    "label": {"fontSize": 11, "fontFace": "Segoe UI", "color": "#B7C6E6"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": false}],
+        "border": [{"show": false}],
+        "title": [{"show": true, "fontColor": {"solid": {"color": "#E6EEFF"}}, "fontSize": 14, "fontFamily": "Segoe UI Semibold"}],
+        "visualHeader": [{"show": false}]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#070B1F"}}, "transparency": 0}]
+      }
+    }
+  }
+}
