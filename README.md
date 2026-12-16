@@ -84,3 +84,10 @@ Features: 311 requests per employee (log), overtime % of regular pay, top 5% ove
 | 2 | HPD, TLC, DOB | 113.5 | 3.2 | 40.8 | High demand, low overtime |
 
 ![Agency clusters](docs/agency_clusters.png)
+
+## Dashboard
+
+![Page 1: Workforce Cost and Service Demand](dashboard/page1.png)
+
+![Page 2: Machine Learning Results](dashboard/page2.png)
+
