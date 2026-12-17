@@ -18,11 +18,11 @@ Great Expectations, scikit-learn, XGBoost, statsmodels, Excel,
 Google Colab, Power BI, Git and GitHub
 
 ## Project Plan
-- [ ] Week 1: Data collection and exploration
-- [ ] Week 2: PostgreSQL schema, loading, cleaning
-- [ ] Week 3: SQL analysis and custom measures
-- [ ] Week 4-5: Machine learning (prediction, forecasting, clustering)
-- [ ] Week 6: Power BI dashboard, automation, documentation
+- [x] Week 1: Data collection and exploration
+- [x] Week 2: PostgreSQL schema, loading, cleaning
+- [x] Week 3: SQL analysis and custom measures
+- [x] Week 4-5: Machine learning (prediction, forecasting, clustering)
+- [x] Week 6: Power BI dashboard, automation, documentation
 
 ## Privacy
 Employee names are removed during loading. Raw data is not stored in this repository.
@@ -91,3 +91,77 @@ Features: 311 requests per employee (log), overtime % of regular pay, top 5% ove
 
 ![Page 2: Machine Learning Results](dashboard/page2.png)
 
+
+
+## Data Quality and Pipeline Checks
+
+Issues are flagged, not deleted: negative pay (3,038 rows), overtime outliers (4,689) and possible duplicates (49,577) in `dw.fact_payroll`.
+
+- `src/data_quality_checks.py`: 7 SQL checks (row counts, flag counts, agency mapping), report in `docs/data_quality_report.csv`.
+- `src/gx_checks.py`: 9 Great Expectations checks (row counts, not-null, uniqueness), report in `docs/gx_report.csv`.
+- `dbt_nyc/`: dbt project with 2 models (`matched_agencies`, `payroll_quality_summary`) and 5 data tests.
+
+## Automation (Airflow in Docker)
+
+`docker-compose.yml` starts Postgres and Airflow. The DAG `nyc_workforce_quality` runs weekly: SQL checks, Great Expectations, `dbt run`, `dbt test`.
+
+![Airflow DAG run](docs/airflow_dag.png)
+
+Data download and loading scripts are run manually; the DAG automates checks and dbt. The DAG was run on a 16 GB laptop. The 8 GB development laptop is too small to run Docker with Airflow.
+
+```powershell
+Set-Content .env "PG_PASSWORD=<choose-a-demo-password>"
+# put a pg_dump of the database in backup\nyc_workforce.dump
+docker compose up -d db
+docker compose exec db pg_restore -U postgres -d nyc_workforce --no-owner /backup/nyc_workforce.dump
+docker compose up -d --build airflow
+# open http://localhost:8080 (user: admin, password is printed in: docker compose logs airflow)
+```
+
+## How to Run (without Docker)
+
+```powershell
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+$env:PGPASSWORD = Read-Host "Postgres password"
+
+python src\pull_data.py
+python src\pull_311_monthly.py
+python src\pull_311_monthly_history.py
+python src\load_to_postgres.py
+psql -U postgres -h localhost -d nyc_workforce -f sql\01_star_schema.sql
+psql -U postgres -h localhost -d nyc_workforce -f sql\02_analysis.sql
+
+python src\make_ml_dataset.py
+python src\ml_overtime_models.py
+python src\feature_importance.py
+python src\forecast_compare.py
+python src\cluster_agencies.py
+python src\make_dashboard_data.py
+python src\data_quality_checks.py
+python src\gx_checks.py
+```
+
+dbt is installed in a separate environment (`pip install dbt-postgres`), then `cd dbt_nyc; dbt run --profiles-dir .; dbt test --profiles-dir .`.
+
+The Power BI file is `dashboard/nyc_workforce_final.pbix`. It reads the small aggregated CSVs in `dashboard/data/`.
+
+## Project Structure
+
+| Folder | Contents |
+| --- | --- |
+| `src/` | Python scripts: download, load, ML, forecasting, clustering, quality checks |
+| `sql/` | Star schema and analysis queries |
+| `dbt_nyc/` | dbt models and tests |
+| `airflow/` | Airflow Dockerfile and DAG |
+| `docs/` | Charts, result tables and reports |
+| `dashboard/` | Power BI file, theme, backgrounds, screenshots, aggregated data |
+| `data/` | Raw and processed data (not in the repository) |
+
+## Limitations
+
+- Only 10 agencies have both payroll and 311 data, so correlation and clusters are indicative, not causal.
+- Payroll holds the final salary of the fiscal year, and a person who changed agency can appear twice.
+- Only FY2024 payroll is loaded.
+- Cost per request is a rough estimate, because agencies do more than 311 work.
